@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ilham Wahyudi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0D0F14;
+  --surface:#14171F;
+  --card:#1A1E28;
+  --border:#252A36;
+  --gold:#C9A84C;
+  --gold2:#E8CB7A;
+  --white:#F0EDE6;
+  --muted:#8A8F9E;
+  --accent:#3D8EF0;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);font-weight:300;overflow-x:hidden}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+
+/* ── noise overlay ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4
+}
+
+/* ── nav ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 48px;
+  background:linear-gradient(to bottom,rgba(13,15,20,.95),transparent);
+  backdrop-filter:blur(10px);
+}
+.nav-logo{
+  font-family:var(--font-display);font-size:18px;color:var(--gold);
+  letter-spacing:1px;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:13px;font-weight:400;text-decoration:none;
+  letter-spacing:.5px;text-transform:uppercase;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+
+/* ── hero ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 48px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg-circle{
+  position:absolute;top:-100px;right:-120px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-bg-line{
+  position:absolute;bottom:80px;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+}
+.hero-inner{max-width:800px}
+.hero-eyebrow{
+  font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--gold)}
+.hero-name{
+  font-family:var(--font-display);
+  font-size:clamp(52px,8vw,96px);line-height:.95;
+  color:var(--white);margin-bottom:8px;
+}
+.hero-name em{color:var(--gold);font-style:italic}
+.hero-sub{
+  font-family:var(--font-display);font-style:italic;
+  font-size:clamp(20px,3vw,32px);color:var(--muted);
+  margin-bottom:36px;
+}
+.hero-desc{
+  font-size:15px;line-height:1.8;color:var(--muted);
+  max-width:520px;margin-bottom:48px;
+}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:2px;font-family:var(--font-body);
+  font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;
+  text-decoration:none;transition:all .3s;cursor:pointer;border:none;
+}
+.btn-gold{background:var(--gold);color:#0D0F14}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-outline:hover{background:rgba(201,168,76,.08);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:48px;flex-wrap:wrap;margin-top:64px;
+  padding-top:48px;border-top:1px solid var(--border);
+}
+.stat{text-align:left}
+.stat-n{
+  font-family:var(--font-display);font-size:40px;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.stat-l{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-top:6px;text-transform:uppercase}
+
+/* ── section ── */
+section{padding:100px 48px;position:relative;z-index:1}
+.section-label{
+  font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(32px,5vw,56px);
+  color:var(--white);margin-bottom:60px;line-height:1.1;
+}
+.section-title em{color:var(--gold);font-style:italic}
+
+/* ── about ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-text p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:20px}
+.about-text strong{color:var(--white);font-weight:500}
+.about-card{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:32px;position:relative;overflow:hidden;
+}
+.about-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--gold),transparent);
+}
+.about-info-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.about-info-row:last-child{border-bottom:none}
+.about-info-row span:first-child{font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.about-info-row span:last-child{font-size:14px;color:var(--white);font-weight:400}
+
+/* ── services ── */
+#services{background:var(--surface)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border)}
+.service-item{
+  background:var(--card);padding:36px 28px;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.service-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.04),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.service-item:hover{background:#1F2433}
+.service-item:hover::after{opacity:1}
+.service-num{
+  font-family:var(--font-display);font-size:48px;color:var(--border);
+  line-height:1;margin-bottom:20px;font-weight:900;
+}
+.service-icon-box{
+  width:44px;height:44px;border:1px solid var(--gold);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  color:var(--gold);font-size:20px;
+}
+.service-name{font-family:var(--font-display);font-size:20px;color:var(--white);margin-bottom:10px}
+.service-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.service-price{font-size:12px;color:var(--gold);letter-spacing:1px}
+
+/* ── skills ── */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.skill-group-title{font-family:var(--font-display);font-size:18px;color:var(--gold);margin-bottom:24px}
+.skill-item{margin-bottom:20px}
+.skill-top{display:flex;justify-content:space-between;margin-bottom:8px}
+.skill-top span:first-child{font-size:13px;color:var(--white)}
+.skill-top span:last-child{font-size:12px;color:var(--muted)}
+.skill-track{height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;background:linear-gradient(to right,var(--gold),var(--gold2));transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+.soft-grid{display:flex;flex-wrap:wrap;gap:10px}
+.soft-tag{
+  font-size:12px;padding:6px 14px;border-radius:2px;
+  border:1px solid var(--border);color:var(--muted);letter-spacing:.3px;
+  transition:all .3s;
+}
+.soft-tag:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── experience ── */
+#experience{background:var(--surface)}
+.exp-timeline{max-width:700px;margin:0 auto;position:relative}
+.exp-timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+}
+.exp-entry{padding:0 0 56px 40px;position:relative}
+.exp-entry:last-child{padding-bottom:0}
+.exp-dot{
+  position:absolute;left:-5px;top:4px;width:10px;height:10px;
+  border-radius:50%;background:var(--gold);border:2px solid var(--bg);
+}
+.exp-period{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.exp-title{font-family:var(--font-display);font-size:22px;color:var(--white);margin-bottom:4px}
+.exp-company{font-size:13px;color:var(--muted);margin-bottom:16px}
+.exp-points{list-style:none}
+.exp-points li{
+  font-size:14px;color:var(--muted);line-height:1.7;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);
+  display:flex;gap:10px;
+}
+.exp-points li::before{content:'—';color:var(--gold);flex-shrink:0}
+
+/* ── portfolio ── */
+.port-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.port-card{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:28px;position:relative;overflow:hidden;
+  transition:transform .3s, border-color .3s;
+}
+.port-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.port-cat{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:16px;
+}
+.port-title{font-family:var(--font-display);font-size:20px;color:var(--white);margin-bottom:10px}
+.port-desc{font-size:13px;color:var(--muted);line-height:1.7}
+.port-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.port-tech span{
+  font-size:11px;padding:3px 10px;border:1px solid var(--border);
+  border-radius:2px;color:var(--muted);
+}
+
+/* ── education & training ── */
+#education{background:var(--surface)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:28px;
+}
+.edu-year{font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:12px}
+.edu-name{font-family:var(--font-display);font-size:18px;color:var(--white);margin-bottom:6px}
+.edu-detail{font-size:13px;color:var(--muted);line-height:1.6}
+.train-list{list-style:none}
+.train-list li{
+  padding:14px 0;border-bottom:1px solid var(--border);
+  display:flex;gap:16px;align-items:flex-start;
+}
+.train-list li:last-child{border-bottom:none}
+.train-bullet{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px}
+.train-text{font-size:13px;color:var(--muted);line-height:1.6}
+.train-text strong{color:var(--white);display:block;margin-bottom:2px}
+
+/* ── contact ── */
+.contact-wrap{
+  max-width:600px;margin:0 auto;text-align:center;
+}
+.contact-wrap p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:40px}
+.contact-items{display:flex;flex-direction:column;gap:12px;margin-bottom:48px;text-align:left}
+.contact-row{
+  display:flex;align-items:center;gap:16px;
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:16px 20px;
+}
+.contact-icon{
+  width:36px;height:36px;border:1px solid var(--gold);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);flex-shrink:0;font-size:16px;
+}
+.contact-info span{display:block}
+.contact-info span:first-child{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.contact-info span:last-child{font-size:14px;color:var(--white)}
+
+/* ── footer ── */
+footer{
+  padding:32px 48px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+footer p{font-size:12px;color:var(--muted)}
+footer .logo{font-family:var(--font-display);font-size:16px;color:var(--gold)}
+
+/* ── animate on scroll ── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── responsive ── */
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{padding:100px 24px 60px}
+  section{padding:72px 24px}
+  .about-grid,.skills-layout,.edu-grid{grid-template-columns:1fr}
+  .hero-stats{gap:28px}
+  footer{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IW.</div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#portfolio">Portofolio</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-line"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Portofolio Profesional</p>
+    <h1 class="hero-name">Ilham<br/><em>Wahyudi</em></h1>
+    <p class="hero-sub">Service Specialist & Public Speaker</p>
+    <p class="hero-desc">Profesional muda dari Probolinggo dengan keahlian pelayanan prima, komunikasi efektif, administrasi, dan konten kreatif. Siap membantu Anda mencapai tujuan dengan kerja keras dan dedikasi penuh.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-gold">Hubungi Saya</a>
+      <a href="#services" class="btn btn-outline">Lihat Layanan</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Tahun Pengalaman</div></div>
+      <div class="stat"><div class="stat-n">8.90</div><div class="stat-l">Nilai Kelulusan</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Kepuasan Klien</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label">Tentang Saya</div>
+  <h2 class="section-title">Siapa <em>Ilham?</em></h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Halo! Saya <strong>Ilham Wahyudi</strong>, seorang profesional muda asal Probolinggo, Jawa Timur. Dengan latar belakang Ilmu Sosial dan pengalaman lebih dari 3 tahun di bidang pelayanan dan administrasi, saya berkomitmen untuk memberikan hasil terbaik di setiap pekerjaan.</p>
+      <p>Saya percaya bahwa <strong>kombinasi antara komunikasi yang baik, ketelitian, dan etos kerja yang kuat</strong> adalah kunci keberhasilan. Hal ini terbukti dari rekam jejak saya sebagai Ketua OSIS, asisten pembelajaran, hingga operator profesional di perusahaan.</p>
+      <p>Saat ini saya membuka diri untuk peluang freelance maupun kerja penuh waktu yang memungkinkan saya bertumbuh dan memberikan dampak nyata.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-info-row"><span>Nama</span><span>Ilham Wahyudi</span></div>
+      <div class="about-info-row"><span>Tanggal Lahir</span><span>21 Februari 2005</span></div>
+      <div class="about-info-row"><span>Lokasi</span><span>Probolinggo, Jawa Timur</span></div>
+      <div class="about-info-row"><span>Pendidikan</span><span>MA — IPS, Nilai 8.90</span></div>
+      <div class="about-info-row"><span>Status</span><span>Open to Work ✦</span></div>
+      <div class="about-info-row"><span>Bahasa</span><span>Indonesia · Inggris Dasar</span></div>
+      <div class="about-info-row"><span>Email</span><span>niyhilkosongsatu@gmail.com</span></div>
+      <div class="about-info-row"><span>WhatsApp</span><span>082229721997</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-label">Yang Saya Tawarkan</div>
+  <h2 class="section-title">Layanan <em>Freelance</em></h2>
+  <div class="services-grid reveal">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-icon-box">▤</div>
+      <p class="service-name">Desain Presentasi</p>
+      <p class="service-desc">Slide PowerPoint profesional yang menarik, terstruktur, dan mudah dipahami untuk kebutuhan bisnis, akademik, maupun seminar.</p>
+      <p class="service-price">Mulai Rp 50.000 / deck</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-icon-box">☰</div>
+      <p class="service-name">Admin & Dokumentasi</p>
+      <p class="service-desc">Input data, rekap laporan, pengetikan dokumen Word/Excel, dan penyusunan administrasi secara rapi, akurat, dan tepat waktu.</p>
+      <p class="service-price">Mulai Rp 30.000 / tugas</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-icon-box">◈</div>
+      <p class="service-name">Desain Grafis (Canva)</p>
+      <p class="service-desc">Konten media sosial, flyer, poster, banner, dan materi promosi yang estetis dan on-brand menggunakan Canva.</p>
+      <p class="service-price">Mulai Rp 25.000 / desain</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-icon-box">♦</div>
+      <p class="service-name">Konsultasi Public Speaking</p>
+      <p class="service-desc">Bimbingan public speaking, persiapan presentasi, dan latihan MC untuk pemula secara online via WhatsApp atau Zoom.</p>
+      <p class="service-price">Mulai Rp 75.000 / sesi</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-label">Kemampuan</div>
+  <h2 class="section-title">Keahlian <em>Teknis & Lunak</em></h2>
+  <div class="skills-layout reveal">
+    <div>
+      <p class="skill-group-title">Hard Skills</p>
+      <div class="skill-item">
+        <div class="skill-top"><span>Microsoft Office</span><span>95%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-width="95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Desain Canva</span><span>88%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-width="88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Administrasi & Rekap Data</span><span>90%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-width="90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Editing Video (CapCut)</span><span>75%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-width="75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Social Media Analytics</span><span>70%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-width="70%"></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="skill-group-title">Soft Skills</p>
+      <div class="soft-grid">
+        <span class="soft-tag">Service Excellence</span>
+        <span class="soft-tag">Public Speaking</span>
+        <span class="soft-tag">Komunikasi Efektif</span>
+        <span class="soft-tag">Complaint Handling</span>
+        <span class="soft-tag">Active Listening</span>
+        <span class="soft-tag">Analytical Thinking</span>
+        <span class="soft-tag">Kepemimpinan</span>
+        <span class="soft-tag">Kerja Tim</span>
+        <span class="soft-tag">Orientasi Detail</span>
+        <span class="soft-tag">Problem Solving</span>
+        <span class="soft-tag">Manajemen Waktu</span>
+        <span class="soft-tag">Adaptabilitas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-label">Rekam Jejak</div>
+  <h2 class="section-title">Pengalaman <em>Kerja</em></h2>
+  <div class="exp-timeline reveal">
+
+    <div class="exp-entry">
+      <div class="exp-dot"></div>
+      <p class="exp-period">Maret 2024 — Sekarang</p>
+      <h3 class="exp-title">Operator SPBU</h3>
+      <p class="exp-company">PT Walisongo · Probolinggo, Jawa Timur</p>
+      <ul class="exp-points">
+        <li>Mengoperasikan pompa bahan bakar dan mengelola transaksi penjualan harian dengan akurat</li>
+        <li>Memberikan layanan pelanggan yang ramah dan profesional setiap hari</li>
+        <li>Mengelola stok bahan bakar dan melakukan pemesanan ulang secara proaktif</li>
+        <li>Berkolaborasi dalam tim untuk memastikan kelancaran operasional SPBU</li>
+      </ul>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-dot"></div>
+      <p class="exp-period">Juni 2021 — Maret 2024 · 2 thn 10 bln</p>
+      <h3 class="exp-title">Learning Service Assistant</h3>
+      <p class="exp-company">MA Syekh Abdul Qodir Al Jailani · Probolinggo</p>
+      <ul class="exp-points">
+        <li>Memberikan bimbingan belajar kepada rekan sekelas dan lintas kelas dengan komunikasi efektif</li>
+        <li>Mengidentifikasi kesulitan belajar dan merancang solusi tepat sasaran</li>
+        <li>Menyampaikan materi menggunakan PowerPoint dan Microsoft Office</li>
+      </ul>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-dot"></div>
+      <p class="exp-period">Juni 2023</p>
+      <h3 class="exp-title">Ketua OSIS</h3>
+      <p class="exp-company">MA Syekh Abdul Qodir Al Jailani · Kraksaan, Probolinggo</p>
+      <ul class="exp-points">
+        <li>Memimpin organisasi siswa secara profesional dan bertanggung jawab</li>
+        <li>Menyusun dan mengeksekusi program kegiatan mingguan, bulanan, dan tahunan</li>
+        <li>Mengelola koordinasi antar divisi untuk kelancaran kegiatan sekolah</li>
+      </ul>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-dot"></div>
+      <p class="exp-period">Juni 2023 — April 2024</p>
+      <h3 class="exp-title">Staf Bendahara Kelas</h3>
+      <p class="exp-company">MA Syekh Abdul Qodir Al Jailani · Probolinggo</p>
+      <ul class="exp-points">
+        <li>Mencatat pemasukan dan pengeluaran kelas secara rinci menggunakan Microsoft Excel</li>
+        <li>Menyusun rekapitulasi dan laporan keuangan bulanan</li>
+        <li>Melakukan rekonsiliasi data untuk mencegah kesalahan dan potensi fraud</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PORTFOLIO ── -->
+<section id="portfolio">
+  <div class="section-label">Hasil Kerja</div>
+  <h2 class="section-title">Portofolio <em>Proyek</em></h2>
+  <div class="port-grid reveal">
+    <div class="port-card">
+      <p class="port-cat">Presentasi · PowerPoint</p>
+      <h3 class="port-title">Slide Materi Bimbingan Belajar</h3>
+      <p class="port-desc">Presentasi interaktif 20+ slide untuk sesi bimbingan — layout bersih, visual informatif, dan mudah dipahami oleh semua kalangan.</p>
+      <div class="port-tech"><span>PowerPoint</span><span>Visual Design</span><span>Education</span></div>
+    </div>
+    <div class="port-card">
+      <p class="port-cat">Administrasi · Excel</p>
+      <h3 class="port-title">Sistem Rekap Keuangan Kelas</h3>
+      <p class="port-desc">Laporan keuangan bulanan dengan formula otomatis, rekonsiliasi data, dan rekapitulasi iuran peserta yang akurat dan bebas kesalahan.</p>
+      <div class="port-tech"><span>Excel</span><span>Formula</span><span>Rekonsiliasi</span></div>
+    </div>
+    <div class="port-card">
+      <p class="port-cat">Desain Grafis · Canva</p>
+      <h3 class="port-title">Konten Visual Kegiatan OSIS</h3>
+      <p class="port-desc">Desain flyer, poster, dan konten promosi untuk berbagai kegiatan sekolah — estetis, informatif, dan sesuai identitas acara.</p>
+      <div class="port-tech"><span>Canva</span><span>Branding</span><span>Social Media</span></div>
+    </div>
+    <div class="port-card">
+      <p class="port-cat">Program Kegiatan · Manajemen</p>
+      <h3 class="port-title">Perencanaan Program OSIS Tahunan</h3>
+      <p class="port-desc">Menyusun dan mengeksekusi program kegiatan sekolah skala tahunan mencakup perencanaan, koordinasi, anggaran, dan evaluasi.</p>
+      <div class="port-tech"><span>Event Planning</span><span>Koordinasi Tim</span><span>Dokumentasi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="section-label">Latar Belakang</div>
+  <h2 class="section-title">Pendidikan & <em>Pelatihan</em></h2>
+  <div class="edu-grid reveal">
+    <div>
+      <div class="edu-card" style="margin-bottom:20px">
+        <p class="edu-year">2021 — 2024</p>
+        <h3 class="edu-name">MA Syekh Abdul Qodir Al Jailani Kraksaan</h3>
+        <p class="edu-detail">Jurusan Ilmu Pengetahuan Sosial (IPS)<br/>Nilai Kelulusan: <strong style="color:var(--gold)">8.90</strong> · Lulus Tepat Waktu</p>
+      </div>
+    </div>
+    <div>
+      <ul class="train-list">
+        <li>
+          <div class="train-bullet"></div>
+          <div class="train-text">
+            <strong>Pelatihan Public Speaking untuk Professional MC</strong>
+            Ari Wiseto · 2023 — Teknik vokal, pembawaan acara, dan improvisasi MC profesional
+          </div>
+        </li>
+        <li>
+          <div class="train-bullet"></div>
+          <div class="train-text">
+            <strong>Pelatihan Dasar Kepemimpinan</strong>
+            Zainul Hasan · 2024 — Manajemen tim, pengambilan keputusan, dan kepemimpinan situasional
+          </div>
+        </li>
+        <li>
+          <div class="train-bullet"></div>
+          <div class="train-text">
+            <strong>Pelatihan Accounting & Administrasi</strong>
+            Digital Platform · 2024 — Dasar pembukuan, rekap keuangan, dan administrasi digital
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label">Mari Terhubung</div>
+  <h2 class="section-title" style="text-align:center">Hubungi <em>Saya</em></h2>
+  <div class="contact-wrap reveal">
+    <p>Tertarik bekerja sama atau ingin mengetahui lebih lanjut? Saya terbuka untuk peluang freelance, kerja penuh waktu, maupun sekadar diskusi profesional. Jangan ragu menghubungi saya!</p>
+    <div class="contact-items">
+      <div class="contact-row">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <span>Email</span>
+          <span>niyhilkosongsatu@gmail.com</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">☎</div>
+        <div class="contact-info">
+          <span>WhatsApp / Telepon</span>
+          <span>082229721997</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">in</div>
+        <div class="contact-info">
+          <span>LinkedIn</span>
+          <span>linkedin.com/in/niyhil-kosongdua</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">◎</div>
+        <div class="contact-info">
+          <span>Lokasi</span>
+          <span>Probolinggo, Jawa Timur — Open to Remote</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="mailto:niyhilkosongsatu@gmail.com" class="btn btn-gold">Kirim Email</a>
+      <a href="https://wa.me/6282229721997" class="btn btn-outline">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">IW.</span>
+  <p>© 2026 Ilham Wahyudi · Probolinggo, Jawa Timur</p>
+  <p style="color:var(--gold)">Open to Work ✦</p>
+</footer>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+},{threshold:.1});
+reveals.forEach(r => observer.observe(r));
+
+// Animate skill bars
+const bars = document.querySelectorAll('.skill-fill');
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.width = e.target.dataset.width;
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+bars.forEach(b => barObs.observe(b));
+</script>
+</body>
+</html>
